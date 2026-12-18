@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Control: Spanish</title>
+<meta name="claude:search" content="A Spanish speaking-practice game for a middle schooler. Each class dialogue is a starship transmission to listen to, build from word tiles, echo out loud and then perform from memory against an audio partner. Dark space theme with large readable cards, effort points, a streak and a parent log. Similar to a language-learning app focused on memorizing short conversations.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mission Control">
+<meta name="theme-color" content="#14112a">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14112a;--bg2:#1f1a3d;--card:#fdf8ef;--ink:#1d1b26;--soft:#c9c3e6;--acc:#ff7a59;--ok:#3fcfa8;--frame:#cfe6ff;--frameInk:#0d3e78;--slot:#ffdcb8;--slotInk:#7a3a00;--muted:#5d586e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#f4f1ff;font:19px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif;letter-spacing:.02em;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,"Atkinson Hyperlegible",sans-serif;line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;color:inherit;background:var(--bg2)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 96px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 0 14px}
+.top .grow{flex:1}
+.pill{background:var(--bg2);border-radius:999px;padding:6px 14px;font-size:16px;white-space:nowrap}
+.pill b{color:var(--acc)}
+.back{background:transparent;color:var(--soft);padding:8px 10px}
+.big{background:var(--acc);color:#1b0d05;font-weight:700;font-size:21px;padding:14px 26px;min-height:58px}
+.ok{background:var(--ok);color:#06231b;font-weight:700}
+.ghost{background:transparent;border:2px solid #4a4370;color:#f4f1ff}
+.card{background:var(--card);color:var(--ink);border-radius:20px;padding:20px;margin:14px 0}
+.card .en{color:var(--muted);font-size:17px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center;margin:6px 0 10px}
+.hero svg{width:100%;height:auto;display:block}
+.hero h1{font-size:clamp(30px,5vw,46px)}
+.hero p{color:var(--soft);margin:10px 0 18px}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero svg{max-height:200px}}
+.mission{background:linear-gradient(0deg,var(--bg2),var(--bg2));border:2px solid #3a3363;border-radius:20px;padding:18px;margin:12px 0}
+.mission h2{font-size:24px}
+.due{display:inline-block;background:var(--acc);color:#1b0d05;border-radius:8px;padding:2px 10px;font-weight:700;font-size:16px;margin-bottom:8px}
+.due.later{background:#3a3363;color:#f4f1ff}
+.units{display:grid;gap:12px}
+.unit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg2);border-radius:18px;padding:14px 16px}
+.unit h3{font-size:19px}
+.unit .sub{color:var(--soft);font-size:16px}
+.bar{height:12px;background:#0b0920;border-radius:9px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.mode{background:var(--bg2);text-align:left;padding:16px;border-radius:18px;min-height:110px;display:flex;flex-direction:column;gap:4px}
+.mode b{font-family:Lexend;font-size:19px}
+.mode span{color:var(--soft);font-size:16px;line-height:1.4}
+.line{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px}
+.line.now{background:#fff1c9}
+.who{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px}
+.whoA{background:#d9d2ff;color:#2a1e7a}.whoB{background:#ffd6c9;color:#7a2a12}
+.es{font-size:22px;line-height:1.5}
+.chunk{display:inline-block;border-radius:8px;padding:0 6px;margin:2px 1px}
+.cf{background:var(--frame);color:var(--frameInk)}
+.cs{background:var(--slot);color:var(--slotInk);border-bottom:3px dashed #c46a12}
+.spk{flex:none;width:48px;height:48px;padding:0;border-radius:50%;background:#ece6d8;color:var(--ink);display:grid;place-items:center}
+.spk svg{width:24px;height:24px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;min-height:56px}
+.tile{font-size:21px;padding:10px 16px;border-radius:12px;min-height:52px;color:var(--ink)}
+.tile.cf{background:var(--frame);color:var(--frameInk)}
+.tile.cs{background:var(--slot);color:var(--slotInk)}
+.tile.hint{outline:4px solid var(--acc)}
+.answer{border:2px dashed #b9b2a3;border-radius:14px;padding:10px;min-height:66px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wiggle{animation:wig .35s}
+@keyframes wig{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mic{width:92px;height:92px;margin:0 auto;border-radius:50%;background:var(--acc);color:#1b0d05;display:grid;place-items:center;padding:0}
+.mic svg{width:40px;height:40px}
+.mic.on{background:#ff3b3b;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(255,59,59,.25)}}
+.heard{min-height:30px;color:var(--muted);font-size:17px;margin-top:8px}
+.word.hit{background:#c9f3e5;border-radius:6px}
+.word.miss{text-decoration:underline wavy #d98b00}
+.cue{font-size:20px;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ok);color:#06231b;font-weight:700;padding:12px 22px;border-radius:999px;z-index:9;max-width:92vw;text-align:center}
+.steps{display:flex;gap:6px;margin:4px 0 8px}
+.steps i{flex:1;height:8px;border-radius:6px;background:#3a3363}
+.steps i.done{background:var(--ok)}.steps i.cur{background:var(--acc)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pick button{background:#ece6d8;color:var(--ink);font-size:17px;min-height:44px;padding:8px 14px}
+.pick button.sel{background:var(--slot);color:var(--slotInk);outline:3px solid #c46a12}
+.slotbox{background:#f3ecde;border-radius:14px;padding:12px;margin:10px 0}
+.slotbox h3{font-size:18px;color:var(--ink)}
+.log{display:grid;gap:6px}
+.log .d{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:16px}
+.log .d i{display:block;height:16px;background:var(--ok);border-radius:6px}
+.note{color:var(--soft);font-size:15px}
+.stars{color:#ffb21f;letter-spacing:2px}
+.speed{display:flex;gap:6px}
+.speed button{min-height:40px;padding:6px 12px;font-size:16px}
+.speed button.sel{background:var(--acc);color:#1b0d05}
+.center{text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p>Loading Mission Control…</p></div>
+<div id="toast" class="toast" hidden></div>
+<script>
+{
+// ---------- CONTENT (from class worksheets) ----------
+const LISTS = {
+  chores: [
+    ["limpiar mi cuarto","clean my room"],["hacer la cama","make the bed"],["poner la mesa","set the table"],["tender la ropa","hang out the laundry"],["hacer las compras","do the grocery shopping"],["poner la lavadora","start the washing machine"],["trapear el piso","mop the floor"],["hacer la comida","make the food"],["sacar la basura","take out the trash"],["pasear al perro","walk the dog"],["planchar la ropa","iron the clothes"],["regar las plantas","water the plants"],["pasar la aspiradora","vacuum"],["barrer el piso","sweep the floor"],["limpiar las ventanas","clean the windows"],["lavar el carro","wash the car"],["quitar el polvo","dust"],["doblar la ropa","fold the clothes"],["lavar los platos","wash the dishes"],["rastrillar las hojas","rake the leaves"],["cuidar a los niños","look after the kids"],["cocinar","cook"],["limpiar el baño","clean the bathroom"],["alimentar al gato","feed the cat"],["alimentar al perro","feed the dog"],["cortar el césped","mow the lawn"],["cargar el lavaplatos","load the dishwasher"],["reciclar","recycle"],["organizar la estantería","organize the bookshelf"],["lavar la ropa","do the laundry"]
+  ],
+  verbs: [
+    ["andar en bicicleta","ride a bike"],["hacer senderismo","go hiking"],["cocinar en casa","cook at home"],["hacer una receta nueva","make a new recipe"],["preparar una cena especial","prepare a special dinner"],["probar comida nueva","try new food"],["jugar juegos de mesa","play board games"],["ver una serie","watch a series"],["ver un partido","watch a game"],["ver videos en línea","watch videos online"],["ir al cine","go to the movies"],["ir al centro comercial","go to the mall"],["ir al gimnasio","go to the gym"],["ir a un museo","go to a museum"],["ir a un concierto","go to a concert"],["ir de compras","go shopping"],["ir de excursión","go on a day trip"],["hacer ejercicio","exercise"],["practicar un deporte","practice a sport"],["pasar tiempo al aire libre","spend time outdoors"],["salir con mis amigos","hang out with my friends"],["quedar con amigos","meet up with friends"],["divertirme con mis amigos","have fun with my friends"],["visitar a mis parientes","visit my relatives"],["quedarme en casa","stay home"],["relajarme en casa","relax at home"],["descansar","rest"],["dormir tarde","sleep late"],["leer por placer","read for fun"],["escuchar un pódcast","listen to a podcast"],["aprender algo nuevo","learn something new"],["trabajar en un proyecto","work on a project"],["repasar vocabulario","review vocabulary"],["prepararme para un examen","prepare for a test"],["ayudar en casa","help at home"],["limpiar mi habitación","clean my room"],["dar un paseo","take a walk"],["salir a cenar","go out to dinner"],["tomar fotos","take pictures"],["explorar el centro","explore downtown"],["ver el atardecer","watch the sunset"],["celebrar un cumpleaños","celebrate a birthday"],["hacer algo diferente","do something different"],["dar de comer a mi mascota","feed my pet"],["practicar un instrumento musical","practice a musical instrument"]
+  ],
+  places: [
+    ["casa","home"],["el parque","the park"],["las montañas","the mountains"],["el bosque","the forest"],["el parque estatal","the state park"],["el lago","the lake"],["la playa","the beach"],["el centro","downtown"],["el cine","the movie theater"],["el centro comercial","the mall"],["el gimnasio","the gym"],["el museo","the museum"],["el estadio","the stadium"],["la tienda de bicicletas","the bike shop"],["la biblioteca","the library"],["el restaurante","the restaurant"],["la pizzería","the pizzeria"],["el supermercado","the supermarket"],["la pista de patinaje","the skating rink"],["el centro recreativo","the rec center"]
+  ],
+  people: [
+    ["mis amigos","my friends"],["mi familia","my family"],["mi papá","my dad"],["mi mamá","my mom"],["mi hermano","my brother"],["mi hermana","my sister"],["mis primos","my cousins"],["mi perro","my dog"]
+  ],
+  times: [
+    ["a la una","at one"],["a las dos","at two"],["a las tres","at three"],["a las cuatro","at four"],["a las cinco","at five"],["a las seis","at six"],["a las siete","at seven"],["a las nueve","at nine"],["a las diez","at ten"],["por la mañana","in the morning"],["por la tarde","in the afternoon"],["por la noche","at night"]
+  ],
+  supplies: [
+    ["un lápiz","a pencil"],["un lápiz de color","a colored pencil"],["una hoja de papel","a piece of paper"],["un bolígrafo","a pen"],["un sacapuntas","a pencil sharpener"],["un borrador","an eraser"],["un marcador","a marker"],["una regla","a ruler"],["los apuntes","the class notes"],["un clip","a paper clip"],["tijeras","scissors"],["un cuaderno","a notebook"],["un cargador","a charger"],["una grapadora","a stapler"],["cinta adhesiva","tape"],["pegamento","glue"],["un estuche","a pencil case"]
+  ]
+};
+const F=(es,en)=>({es,en}), S=(k,after)=>({slot:k,after});
+const UNITS = [
+  { id:"chores", title:"¿Qué tienes que hacer hoy?", en:"What do you have to do today?", sector:"Sector 7: Chore Station", due:"2026-12-21", prio:1, test:true,
+    task:"Memorize the dialogue using the chores list.", experto:"Experto: say 5 chores in Spanish.", vocab:"chores",
+    slots:{a:["chores","lavar los platos"],b:["chores","sacar la basura"],c:["chores","pasear al perro"],d:["chores","hacer la cama"],e:["chores","poner la mesa"],f:["chores","cocinar"]},
+    slotGroups:[["Persona 2 (usually you): your 3 chores",["a","b","c"]],["Persona 1: their 3 chores",["d","e","f"]]],
+    lines:[
+      {w:"A",c:[F("¡Hola!","Hi!"),F("Entonces,","So,"),F("¿qué tienes que hacer","what do you have to do"),F("hoy?","today?")]},
+      {w:"B",c:[F("¡Hola!","Hi!"),F("Hoy","Today"),F("tengo que","I have to"),S("a",","),S("b"),F("y","and"),S("c",".")]},
+      {w:"B",c:[F("¿Y tú?","And you?"),F("¿Qué tienes que hacer?","What do you have to do?")]},
+      {w:"A",c:[F("Pues,","Well,"),F("tengo que","I have to"),S("d",","),S("e"),F("y","and"),S("f",".")]},
+      {w:"B",c:[F("¡Ok!","Ok!"),F("Pues,","Well,"),F("los dos","we both"),F("parecemos estar","seem to be"),F("bastante ocupados.","pretty busy.")]},
+      {w:"A",c:[F("¡Sí!","Yes!"),F("Entonces,","So,"),F("¿nos vemos","see you"),F("en la clase de salud?","in health class?")]},
+      {w:"B",c:[F("¡Sí!","Yes!"),F("¡Hasta pronto,","See you soon,"),F("mi amigo!","my friend!")]}
+    ]},
+  { id:"weekend", title:"Extensión: ¿Qué vas a hacer este fin de semana?", en:"What are you going to do this weekend?", sector:"Sector 8: Weekend Orbit", due:"2027-01-05", prio:3,
+    task:"Mandatory. Use the Más verbos list.", experto:"Experto: tell 5 different plans.", vocab:"verbs",
+    slots:{a:["verbs","andar en bicicleta"],b:["verbs","hacer senderismo"],c:["verbs","hacer una receta nueva"],d:["verbs","ir al cine"],e:["verbs","jugar juegos de mesa"],p1:["places","las montañas"],w1:["people","mis amigos"],p2:["places","casa"],w2:["people","mi familia"],t:["times","por la mañana"]},
+    slotGroups:[["Estudiante 2 (usually you): 3 plans",["a","b","c"]],["Your place, who with, and when",["p1","w1","t"]],["Estudiante 1: 2 plans, place, who with",["d","e","p2","w2"]]],
+    lines:[
+      {w:"A",c:[F("¡Oye!","Hey!"),F("¿Qué tal?","How's it going?")]},
+      {w:"A",c:[F("Entonces,","So,"),F("¿qué vas a hacer","what are you going to do"),F("este fin de semana?","this weekend?"),F("¿Tienes planes?","Do you have plans?")]},
+      {w:"B",c:[F("Mmm… sí…","Mmm… yeah…"),F("creo que","I think"),F("voy a","I'm going to"),S("a",","),S("b"),F("y","and"),S("c",".")]},
+      {w:"B",c:[F("¿Y tú?","And you?"),F("¿Qué vas a hacer?","What are you going to do?")]},
+      {w:"A",c:[F("Mmm…","Mmm…"),F("Voy a","I'm going to"),S("d"),F("y","and"),S("e",".")]},
+      {w:"B",c:[F("¡Qué chévere!","How cool!"),F("¿Dónde?","Where?"),F("¿Con quién?","With whom?")]},
+      {w:"A",c:[F("En","In / at"),S("p2"),F("y con","and with"),S("w2","."),F("¿Y tú?","And you?")]},
+      {w:"B",c:[F("En","In / at"),S("p1"),F("y con","and with"),S("w1",".")]},
+      {w:"A",c:[F("Ah, y","Ah, and"),F("¿a qué hora?","at what time?")]},
+      {w:"B",c:[S("t",".")]},
+      {w:"A",c:[F("Interesante.","Interesting."),F("Que disfrutes","Enjoy"),F("tu fin de semana.","your weekend.")]},
+      {w:"B",c:[F("Tú también.","You too.")]}
+    ]},
+  { id:"tienes", title:"¿Tienes…? (make-up)", en:"Do you have…?", sector:"Sector 6: Supply Depot (redo)", due:"2026-12-14", makeup:true, prio:2,
+    task:"Make-up assessment: study 4 situations (1 to 4 on the sheet).", experto:"Experto: study 6 situations.", vocab:"supplies", core:16,
+    slots:{a:["supplies","un lápiz"],b:["supplies","una hoja de papel"],c:["supplies","un bolígrafo"],d:["supplies","un sacapuntas"],e:["supplies","un borrador"],f:["supplies","un marcador"]},
+    slotGroups:[["Situations 1 to 4 (required). Sheet order: 1 Sí, 2 No, 3 Sí, 4 No",["a","b","c","d"]],["Experto: situations 5 (Sí) and 6 (No)",["e","f"]]],
+    lines:[
+      {w:"A",c:[F("¿Tienes","Do you have"),S("a","?")]},
+      {w:"B",c:[F("Sí,","Yes,"),F("tengo","I have"),S("a",".")]},
+      {w:"B",c:[F("Aquí tienes.","Here you go.")]},
+      {w:"A",c:[F("¡Gracias!","Thanks!")]},
+      {w:"A",c:[F("¿Tienes","Do you have"),S("b","?")]},
+      {w:"B",c:[F("No,","No,"),F("no tengo","I don't have"),S("b",".")]},
+      {w:"B",c:[F("¡Lo siento!","Sorry!")]},
+      {w:"A",c:[F("¡Está bien!","It's ok!")]},
+      {w:"A",c:[F("¿Tienes","Do you have"),S("c","?")]},
+      {w:"B",c:[F("Sí,","Yes,"),F("tengo","I have"),S("c",".")]},
+      {w:"B",c:[F("Aquí tienes.","Here you go.")]},
+      {w:"A",c:[F("¡Gracias!","Thanks!")]},
+      {w:"A",c:[F("¿Tienes","Do you have"),S("d","?")]},
+      {w:"B",c:[F("No,","No,"),F("no tengo","I don't have"),S("d",".")]},
+      {w:"B",c:[F("¡Lo siento!","Sorry!")]},
+      {w:"A",c:[F("¡Está bien!","It's ok!")]},
+      {w:"A",c:[F("¿Tienes","Do you have"),S("e","?")]},
+      {w:"B",c:[F("Sí,","Yes,"),F("tengo","I have"),S("e",".")]},
+      {w:"B",c:[F("Aquí tienes.","Here you go.")]},
+      {w:"A",c:[F("¡Gracias!","Thanks!")]},
+      {w:"A",c:[F("¿Tienes","Do you have"),S("f","?")]},
+      {w:"B",c:[F("No,","No,"),F("no tengo","I don't have"),S("f",".")]},
+      {w:"B",c:[F("¡Lo siento!","Sorry!")]},
+      {w:"A",c:[F("¡Está bien!","It's ok!")]}
+    ]}
+];
+
+// ---------- STATE ----------
+const KEY="mc-spanish-v1";
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let st;
+try{st=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){st=null}
+st=Object.assign({xp:0,days:{},m:{},picks:{},role:{},streak:0,lastDay:null,shields:1,ready:{}},st||{});
+let syncDoc=null, saveT=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+  if(syncDoc){clearTimeout(saveT);saveT=setTimeout(()=>{syncDoc.set({state:JSON.stringify(st),at:Date.now()}).catch(()=>{})},1500)}}
+function day(){const k=today();return st.days[k]||(st.days[k]={sec:0,xp:0,tries:0})}
+function touchStreak(){const k=today();if(st.lastDay===k)return;
+  if(st.lastDay){const gap=Math.round((new Date(k)-new Date(st.lastDay))/864e5);
+    if(gap===1)st.streak++;else if(gap===2&&st.shields>0){st.shields--;st.streak++;toast("Shield used! Your streak is safe.")}else st.streak=1;}
+  else st.streak=1;
+  if(st.streak%7===0)st.shields=Math.min(3,st.shields+1);
+  st.lastDay=k;save()}
+function addXP(n,why){st.xp+=n;day().xp+=n;touchStreak();save();if(why)toast("+"+n+" XP · "+why)}
+const mk=(u,i)=>u.id+":"+i;
+const mast=(u,i)=>st.m[mk(u,i)]?.lvl||0;
+function bump(u,i,d){const r=st.m[mk(u,i)]||(st.m[mk(u,i)]={lvl:0,seen:0});r.lvl=Math.max(0,Math.min(5,r.lvl+d));r.seen=Date.now();save()}
+function pick(u,k){return (st.picks[u.id]||{})[k]??u.slots[k][1]}
+function enOf(list,es){const f=LISTS[list].find(x=>x[0]===es);return f?f[1]:es}
+function myRole(u){return st.role[u.id]||"B"}
+function LEN(u){return (st.xp_exp||{})[u.id]?u.lines.length:(u.core||u.lines.length)}
+function unitPct(u){const n=u.core||u.lines.length;let s=0;for(let i=0;i<n;i++)s+=mast(u,i);return Math.round(s/(n*5)*100)}
+
+// line text helpers
+function chunks(u,line){return line.c.map(c=>c.slot?{es:pick(u,c.slot),en:enOf(u.slots[c.slot][0],pick(u,c.slot)),slot:true,after:c.after||""}:{es:c.es,en:c.en,slot:false,after:""})}
+function lineES(u,line){return chunks(u,line).map(c=>c.es+c.after).join(" ").replace(/ ,/g,",")}
+function lineEN(u,line){return chunks(u,line).map(c=>c.en+c.after).join(" ")}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function chunkHTML(u,line){return chunks(u,line).map(c=>`<span class="chunk ${c.slot?"cs":"cf"}">${esc(c.es)}</span>${esc(c.after)}`).join(" ")}
+
+// ---------- AUDIO (Claude voice, falls back to browser voice) ----------
+let tts=null, dict=null, speed=0.8;
+const VO={A:"airy",B:"rounded"};
+async function say(text,who,lang){
+  lang=lang||"es";
+  if(tts){try{await tts.speak(text,{language:lang,rate:lang==="es"?speed:1,voice:who?VO[who]:undefined});return}catch(e){if(e&&e.code==="not_granted")tts=null;else if(e&&e.code==="viewer_stopped")return}}
+  if("speechSynthesis" in window){return new Promise(res=>{try{speechSynthesis.cancel();const ut=new SpeechSynthesisUtterance(text);ut.lang=lang==="es"?"es-MX":"en-US";ut.rate=lang==="es"?speed:1;
+    const vs=speechSynthesis.getVoices();const pref=lang==="es"?["es-mx","es-us","es-419","es-es","es"]:["en-us","en"];let v=null;for(const p of pref){v=vs.find(x=>x.lang&&x.lang.toLowerCase().replace("_","-").startsWith(p));if(v)break}if(v)ut.voice=v;ut.onend=res;ut.onerror=res;speechSynthesis.speak(ut);setTimeout(res,12000)}catch(e){res()}})}
+}
+function stopAudio(){try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+
+// speech check
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[¡!¿?.,…:;"]/g," ").replace(/\s+/g," ").trim();
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function score(target,heard){const t=norm(target).split(" ").filter(Boolean),h=norm(heard).split(" ").filter(Boolean);
+  const hits=t.map(w=>h.some(x=>x===w||(w.length>3&&lev(x,w)<=1)||(w.length>6&&lev(x,w)<=2)));return {hits,words:t,pct:t.length?hits.filter(Boolean).length/t.length:0}}
+
+// dictation plumbing
+let listening=false, heardText="", onHeard=null, partialEl=null;
+function bindDict(){if(!dict)return;
+  dict.onPartial(({text})=>{if(partialEl)partialEl.textContent="Hearing: "+(heardText+" "+text).trim()});
+  dict.onFinal(({text})=>{heardText=(heardText+" "+text).trim();if(partialEl)partialEl.textContent="Heard: "+heardText});
+  dict.onState(({state})=>{const was=listening;listening=state==="listening";document.querySelectorAll(".mic").forEach(b=>b.classList.toggle("on",listening));
+    if(was&&!listening&&onHeard){const f=onHeard;onHeard=null;f(heardText)}});
+}
+function nativeDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+  let rec=null,P=()=>{},Fh=()=>{},S=()=>{};
+  return {onPartial(f){P=f},onFinal(f){Fh=f},onState(f){S=f},
+    start(){return new Promise((res,rej)=>{try{rec=new SR();rec.lang="es-MX";rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+      rec.onresult=e=>{let interim="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)Fh({text:r[0].transcript});else interim+=r[0].transcript}P({text:interim})};
+      rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")rej({code:"not_granted"})};
+      rec.onend=()=>S({state:"idle",reason:"stopped"});rec.onstart=()=>{S({state:"listening"});res()};rec.start()}catch(err){rej({code:"failed"})}})},
+    stop(){return new Promise(r=>{if(!rec)return r();const o=rec.onend;rec.onend=()=>{o&&o();r()};try{rec.stop()}catch(e){r()}})}}}
+function micClick(btn,target,cb){
+  if(!dict)return;
+  if(listening){dict.stop().catch(()=>{});return}
+  heardText="";onHeard=cb;partialEl=btn.closest(".card,.wrap").querySelector(".heard");
+  stopAudio();
+  dict.start().catch(e=>{onHeard=null;if(e&&e.code==="not_granted"){dict=null;render()}else toast("Mic didn't start. Try again, or use the I-said-it button.")});
+}
+
+// ---------- UI ----------
+const app=document.getElementById("app");
+let view={name:"home"};
+function go(v){stopAudio();view=v;render();scrollTo(0,0)}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2200)}
+const IC={spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
+function daysTo(iso){return Math.round((new Date(iso+"T00:00")-new Date(today()+"T00:00"))/864e5)}
+function dueLabel(u){if(u.makeup&&!st.ready[u.id])return ["Make-up: redo this week",""];const n=daysTo(u.due);const d=new Date(u.due+"T00:00").toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+  if(n<0)return ["Review","later"];if(n===0)return [(u.test?"TEST":"Due")+" TODAY","" ];if(n===1)return ["Due tomorrow, "+d,""];return [(u.test?"Test ":"Due ")+d+" · "+n+" days",n>7?"later":""]}
+function topBar(back){const lvl=Math.floor(st.xp/150)+1;
+  return `<div class="top">${back?`<button class="back" data-go="${back}">← Back</button>`:""}<div class="grow"></div>
+  <span class="pill">Rank <b>${lvl}</b></span><span class="pill"><b>${st.xp}</b> XP</span><span class="pill">Streak <b>${st.streak}</b>${st.shields?" · "+st.shields+" shield"+(st.shields>1?"s":""):""}</span></div>`}
+function ship(){const p=Math.min(1,st.xp/600);
+  return `<svg viewBox="0 0 420 260" role="img" aria-label="Your starship, powering up as you practice">
+  <rect width="420" height="260" rx="22" fill="#1f1a3d"/>
+  ${[[40,30],[380,50],[300,22],[90,210],[360,220],[200,30],[20,140],[250,240]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#c9c3e6"/>`).join("")}
+  <circle cx="345" cy="70" r="34" fill="#ff7a59"/><path d="M311 76q34-14 68 0" stroke="#ffb59f" stroke-width="5" fill="none"/>
+  <g transform="translate(70 95)">
+   <path d="M20 60 L170 40 Q230 60 170 80 Z" fill="#ece6d8"/>
+   <path d="M60 50 L110 5 L130 45 Z" fill="#cfe6ff"/><path d="M60 72 L110 115 L130 76 Z" fill="#cfe6ff"/>
+   <circle cx="168" cy="60" r="11" fill="#3fcfa8"/>
+   <rect x="0" y="50" width="22" height="20" rx="6" fill="#5d586e"/>
+   <path d="M0 60 L${-20-p*70} ${52} L${-20-p*70} 68 Z" fill="#ff7a59" opacity="${.35+p*.65}"/>
+  </g>
+  <text x="24" y="244" fill="#c9c3e6" font-size="15" font-family="Atkinson Hyperlegible">Engine power ${Math.round(p*100)}%</text>
+  <rect x="160" y="233" width="236" height="12" rx="6" fill="#0b0920"/><rect x="160" y="233" width="${236*p}" height="12" rx="6" fill="#3fcfa8"/>
+  </svg>`}
+function active(){return UNITS.filter(u=>daysTo(u.due)>=0||(u.makeup&&!st.ready[u.id])).sort((a,b)=>a.prio-b.prio)}
+function nextUnit(){return active()[0]||UNITS[0]}
+function testPlan(u){const n=daysTo(u.due);if(!u.test||n<0)return "";
+  const steps=[["Make it yours + Listen + Decode","Pick your 3 chores. Hear it, build every line."],["Echo every line","Say each line out loud until the stars climb."],["Live link, both roles","Run it as Persona 2, then swap and run as Persona 1."],["Test-day warm-up","One Live link run before school. Then say it once to a parent."]];
+  const plan=steps.slice(Math.max(0,steps.length-1-n));
+  return `<div class="card" style="margin-top:12px"><h3>Plan to test day</h3>${plan.map((p,k)=>{const d=new Date();d.setDate(d.getDate()+k);return `<p style="margin:10px 0 0"><b>${k===0?"Today":d.toLocaleDateString(undefined,{weekday:"long"})}:</b> ${esc(p[0])}<br><span class="en">${esc(p[1])}</span></p>`}).join("")}</div>`}
+
+function home(){
+  const u=nextUnit();const [dl,cls]=dueLabel(u);
+  app.innerHTML=topBar()+`
+  <div class="hero"><div><h1>Comms Officer ${esc(st.name||"Cadet")}</h1>${st.name?"":`<form id="nm" class="row" style="margin:8px 0"><label for="nmi" class="note">Your call sign:</label><input id="nmi" maxlength="20" style="background:#fdf8ef;color:#1d1b26;font:inherit;font-size:16px;padding:8px 12px;border-radius:10px;border:0;min-height:44px;width:12em"><button class="ghost">Save</button></form>`}<p>Every line you say out loud powers the ship. Mistakes cost nothing. Trying earns XP.</p>
+  <button class="big" data-mission="${u.id}">Start today's mission</button></div>${ship()}</div>
+  <div class="mission"><span class="due ${cls}">${dl}</span><h2>${esc(u.sector)}</h2><p style="margin:6px 0 0">${esc(u.title)}<br><span class="note">${esc(u.task)} ${esc(u.experto)}</span></p>
+  <div class="bar"><i style="width:${unitPct(u)}%"></i></div><p class="note">${unitPct(u)}% mastered${st.ready[u.id]?" · Ready for class ✓":""}</p>${testPlan(u)}</div>
+  ${(()=>{const n2=active()[1];if(!n2)return "";const [d2,c2]=dueLabel(n2);return `<div class="mission"><span class="due ${c2}">${d2}</span><h2>Next up: ${esc(n2.sector)}</h2><p style="margin:6px 0 10px">${esc(n2.title)}<br><span class="note">${esc(n2.task)}</span></p><button class="ghost" data-mission="${n2.id}">Start this one</button></div>`})()}
+  <h2 style="font-size:22px;margin:22px 0 10px">All transmissions</h2>
+  <div class="units">${UNITS.map(x=>{const [d,c]=dueLabel(x);return `<div class="unit"><div><h3>${esc(x.title)}</h3><div class="sub">${esc(x.en)} · ${d}</div><div class="bar"><i style="width:${unitPct(x)}%"></i></div></div><button class="ghost" data-go="unit:${x.id}">Open</button></div>`}).join("")}</div>
+  <div class="row" style="margin-top:22px"><button class="ghost" data-go="log">Crew log (for parents)</button></div>
+  <p class="note" style="margin-top:18px">${dict?"Mic checking is on.":"Mic checking isn't available here, so you'll check yourself with the I-said-it button. It works best in Chrome or the Claude desktop app."}</p>`;
+}
+
+function bindName(){const f=document.getElementById("nm");if(f)f.onsubmit=e=>{e.preventDefault();const v=document.getElementById("nmi").value.trim();if(v){st.name=v;save();render()}}}
+function unitView(u){
+  app.innerHTML=topBar("home")+`<span class="due ${dueLabel(u)[1]}">${dueLabel(u)[0]}</span><h1 style="font-size:30px">${esc(u.title)}</h1><p class="note">${esc(u.en)} · ${esc(u.task)}</p>
+  <div class="modes">
+   <button class="mode" data-go="setup:${u.id}"><b>0. Make it yours</b><span>Pick your words from the teacher's list.</span></button>
+   <button class="mode" data-go="listen:${u.id}"><b>1. Listen</b><span>Hear the whole dialogue.</span></button>
+   <button class="mode" data-go="build:${u.id}:0"><b>2. Decode</b><span>Tap the pieces in order.</span></button>
+   <button class="mode" data-go="echo:${u.id}:0"><b>3. Echo</b><span>Say each line out loud.</span></button>
+   <button class="mode" data-go="live:${u.id}:0"><b>4. Live link</b><span>The app talks, you answer. No text.</span></button>
+   <button class="mode" data-go="vocab:${u.id}:0"><b>Experto blaster</b><span>Rapid vocab: hear it, say it.</span></button>
+  </div>
+  ${u.core?`<div class="row" style="margin:4px 0 10px"><button class="ghost" data-exp="${u.id}">Experto situations 5 and 6: ${(st.xp_exp||{})[u.id]?"ON":"OFF"} (tap to switch)</button></div>`:""}<div class="card"><div class="row" style="justify-content:space-between"><h3>Your script</h3><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" data-role="${u.id}">I'm playing: ${myRole(u)==="B"?"Persona 2":"Persona 1"} (switch)</button></div>
+  ${u.lines.map((l,i)=>`${u.core&&i===u.core?'<p class="en" style="margin:16px 0 4px"><b>Experto: situations 5 and 6</b></p>':""}${u.lines[i-1]&&u.makeup&&l.c[0].es==="¿Tienes"&&!(u.core&&i===u.core)?'<hr style="border:0;border-top:1px solid #e3dccd;margin:6px 0">':""}<div class="line"><div class="who who${l.w}">${l.w==="A"?"P1":"P2"}</div><div style="flex:1"><div class="es">${chunkHTML(u,l)}</div><div class="en">${esc(lineEN(u,l))}</div><div class="stars" aria-label="mastery ${mast(u,i)} of 5">${"★".repeat(mast(u,i))}${"☆".repeat(5-mast(u,i))}</div></div><button class="spk" aria-label="Play line" data-say="${u.id}:${i}">${IC.spk}</button></div>`).join("")}
+  </div>`;
+}
+
+function setupView(u){
+  const p=st.picks[u.id]||(st.picks[u.id]={});
+  app.innerHTML=topBar("unit:"+u.id)+`<h1 style="font-size:28px">Make it yours</h1><p class="note">Pick the words you'll actually say in class. Tap a word to hear it.</p>
+  <div class="card">${u.slotGroups.map(([label,keys])=>`<div class="slotbox"><h3>${esc(label)}</h3>${keys.map(k=>`<p class="en" style="margin:8px 0 0">Slot: <b>${esc(pick(u,k))}</b> (${esc(enOf(u.slots[k][0],pick(u,k)))})</p>
+   <div class="pick">${LISTS[u.slots[k][0]].map(([es,en])=>`<button class="${pick(u,k)===es?"sel":""}" data-slot="${u.id}|${k}|${esc(es)}" title="${esc(en)}">${esc(es)}</button>`).join("")}</div>`).join("")}</div>`).join("")}
+  </div><div class="row"><button class="big" data-go="listen:${u.id}">Done, let's listen</button></div>`;
+}
+
+function listenView(u){
+  app.innerHTML=topBar("unit:"+u.id)+`<h1 style="font-size:28px">1. Listen</h1><p class="note">Just listen. Follow the highlight.</p>
+  <div class="row"><button class="big" id="play">▶ Play dialogue</button><div class="speed">${[["0.65","Slow"],["0.8","Medium"],["1","Normal"]].map(([v,l])=>`<button class="${speed==v?"sel":""}" data-speed="${v}">${l}</button>`).join("")}</div></div>
+  <div class="card">${u.lines.slice(0,LEN(u)).map((l,i)=>`<div class="line" id="L${i}"><div class="who who${l.w}">${l.w==="A"?"P1":"P2"}</div><div><div class="es">${chunkHTML(u,l)}</div><div class="en">${esc(lineEN(u,l))}</div></div></div>`).join("")}</div>
+  <div class="row"><button class="big" data-go="build:${u.id}:0">Next: Decode →</button></div>`;
+  let playing=false;
+  document.getElementById("play").onclick=async()=>{if(playing){stopAudio();playing=false;return}playing=true;const tok=view;
+    for(let i=0;i<LEN(u)&&playing&&view===tok;i++){document.querySelectorAll(".line").forEach(e=>e.classList.remove("now"));const el=document.getElementById("L"+i);el.classList.add("now");el.scrollIntoView({block:"nearest"});await say(lineES(u,u.lines[i]),u.lines[i].w)}
+    if(view===tok&&playing){addXP(5,"listened");}playing=false};
+}
+
+function stepBar(n,i){return `<div class="steps">${Array.from({length:n},(_,k)=>`<i class="${k<i?"done":k===i?"cur":""}"></i>`).join("")}</div>`}
+
+function buildView(u,i){
+  const line=u.lines[i];const cs=chunks(u,line);const order=cs.map((_,k)=>k);const shuf=order.slice().sort(()=>Math.random()-.5);
+  if(cs.length>1&&shuf.every((v,k)=>v===k))shuf.reverse();
+  let next=0,miss=0;
+  app.innerHTML=topBar("unit:"+u.id)+`<h1 style="font-size:28px">2. Decode</h1>${stepBar(LEN(u),i)}
+  <div class="card"><div class="row"><div class="who who${line.w}">${line.w==="A"?"P1":"P2"}</div><div class="cue">${esc(lineEN(u,line))}</div><button class="spk" aria-label="Hear it" id="hear">${IC.spk}</button></div>
+  <div class="answer" id="ans" aria-live="polite"></div><div class="tiles" id="tiles">${shuf.map(k=>`<button class="tile ${cs[k].slot?"cs":"cf"}" data-k="${k}">${esc(cs[k].es)}</button>`).join("")}</div>
+  <p class="note" style="color:var(--muted)">Tap the pieces in order. Every tap speaks. Wrong taps are free.</p></div>
+  <div class="row"><button class="ghost" id="skip">${i+1<LEN(u)?"Skip line":"Finish"}</button></div>`;
+  document.getElementById("hear").onclick=()=>say(lineES(u,line),line.w);
+  const done=()=>{bump(u,i,1);addXP(miss?5:8,"decoded");say(lineES(u,line),line.w).then(()=>{if(view.name==="build"&&view.i===i)nxt()})};
+  const nxt=()=>go(i+1<LEN(u)?{name:"build",u:u.id,i:i+1}:{name:"echo",u:u.id,i:0});
+  document.getElementById("skip").onclick=nxt;
+  document.getElementById("tiles").onclick=e=>{const b=e.target.closest(".tile");if(!b)return;const k=+b.dataset.k;
+    if(k===next){b.classList.remove("hint");document.getElementById("ans").appendChild(b);b.disabled=true;say(cs[k].es,line.w);next++;miss=0;if(next===cs.length)done()}
+    else{miss++;b.classList.remove("wiggle");void b.offsetWidth;b.classList.add("wiggle");say(cs[k].es,line.w);
+      if(miss>=2){const h=document.querySelector(`.tile[data-k="${next}"]`);h&&h.classList.add("hint")}}};
+}
+
+function masked(text,lvl){if(lvl<2)return null;if(lvl>=4)return "";
+  return text.split(" ").map(w=>{const m=w.match(/^([¡¿]?)(.)(.*?)([.,!?…]*)$/u);return m?m[1]+m[2]+m[3].replace(/./gu,"_")+m[4]:w}).join(" ")}
+
+function judge(u,i,target,heard,box,onDone){
+  const r=score(target,heard);
+  box.innerHTML=`<p style="margin:6px 0">${r.words.map((w,k)=>`<span class="word ${r.hits[k]?"hit":"miss"}">${esc(w)}</span>`).join(" ")}</p>
+  <p class="en">${r.pct>=.8?"Excellent transmission!":r.pct>=.55?"Signal received! Almost perfect.":heard?"Good try. The orange-squiggle words are the ones to practice.":"I didn't catch that. Try again or tap I said it."}</p>`;
+  if(r.pct>=.55){bump(u,i,r.pct>=.8?2:1);addXP(r.pct>=.8?15:10,r.pct>=.8?"perfect echo":"echo")}else{addXP(3,"brave try")}
+  day().tries++;save();onDone&&onDone(r.pct);
+}
+
+function echoView(u,i){
+  const line=u.lines[i];const t=lineES(u,line);const lvl=mast(u,i);const mk2=masked(t,lvl);
+  app.innerHTML=topBar("unit:"+u.id)+`<h1 style="font-size:28px">3. Echo</h1>${stepBar(LEN(u),i)}
+  <div class="card"><div class="row"><div class="who who${line.w}">${line.w==="A"?"P1":"P2"}</div><div class="cue">${esc(lineEN(u,line))}</div></div>
+  <div class="es" style="margin:12px 0">${mk2===null?chunkHTML(u,line):mk2===""?'<span class="en">Text hidden. You know this one!</span> <button class="ghost" id="peek" style="color:var(--ink);border-color:#cfc6b3;min-height:40px;padding:4px 12px">Peek</button>':esc(mk2)}</div>
+  <div class="row"><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" id="slow">🐢 Slow</button><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" id="norm">Normal</button></div>
+  <div class="center" style="margin-top:16px">${dict?`<button class="mic" id="mic" aria-label="Tap, say it, tap again">${IC.mic}</button><p class="en">Tap, say it, tap again.</p>`:""}
+  <button class="ok" id="self">I said it out loud ✓</button></div><div class="heard"></div><div id="res"></div></div>
+  <div class="row"><button class="big" id="next">${i+1<LEN(u)?"Next line →":"Go to Live link →"}</button></div>`;
+  const $=id=>document.getElementById(id);
+  $("slow").onclick=async()=>{const s=speed;speed=.6;await say(t,line.w);speed=s};
+  $("norm").onclick=()=>{const s=speed;speed=1;say(t,line.w).then(()=>speed=s)};
+  $("peek")&&($("peek").onclick=()=>{$("peek").parentElement.innerHTML=chunkHTML(u,line)});
+  $("mic")&&($("mic").onclick=e=>micClick(e.currentTarget,t,h=>judge(u,i,t,h,$("res"))));
+  $("self").onclick=()=>{bump(u,i,1);addXP(6,"said it");$("self").disabled=true;$("self").textContent="Logged ✓"};
+  $("next").onclick=()=>go(i+1<LEN(u)?{name:"echo",u:u.id,i:i+1}:{name:"live",u:u.id,i:0});
+  if(lvl<4)say(t,line.w);
+}
+
+function liveView(u,i,run){
+  run=run||{peeks:0,ok:0,mine:0};
+  const me=myRole(u);
+  if(i>=LEN(u)){
+    const clean=run.peeks===0&&run.ok>=run.mine;
+    if(clean){st.ready[u.id]=today();addXP(40,"full dialogue!")}else addXP(20,"dialogue complete");
+    app.innerHTML=topBar("unit:"+u.id)+`<div class="card center"><h1 style="font-size:34px">${clean?"Ready for class!":"Transmission complete!"}</h1>
+    <p>You said ${run.ok} of ${run.mine} of your lines${run.peeks?`, with ${run.peeks} peek${run.peeks>1?"s":""}`:" with no peeks"}.</p>
+    <p class="en">${clean?"Now say it once to a parent, no screen. That's the real test.":"Every run makes it stick. Try once more, or swap roles to learn the other part."}</p>
+    <div class="row" style="justify-content:center"><button class="big" data-go="live:${u.id}:0">Run it again</button><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" data-role="${u.id}">Swap roles</button><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" data-go="home">Home</button></div></div>`;
+    return;
+  }
+  const line=u.lines[i];const t=lineES(u,line);const mine=line.w===me;
+  app.innerHTML=topBar("unit:"+u.id)+`<h1 style="font-size:28px">4. Live link</h1>${stepBar(LEN(u),i)}
+  <div class="card">${mine?`<div class="row"><div class="who who${line.w}">YOU</div><div class="cue">Your line: <b>${esc(lineEN(u,line))}</b></div></div>
+   <div class="es" id="hid" style="margin:10px 0"><span class="en">(hidden)</span></div>
+   <div class="center">${dict?`<button class="mic" id="mic" aria-label="Tap, say your line, tap again">${IC.mic}</button>`:""}<div class="row" style="justify-content:center;margin-top:10px"><button class="ok" id="self">I said it ✓</button><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" id="hint">Hint (first word)</button><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" id="peek">Peek</button></div></div>
+   <div class="heard"></div><div id="res"></div>`
+  :`<div class="row"><div class="who who${line.w}">${line.w==="A"?"P1":"P2"}</div><div class="cue">Incoming transmission…</div><button class="spk" id="again" aria-label="Play again">${IC.spk}</button></div><p class="en" id="tr" hidden>${esc(t)}<br>${esc(lineEN(u,line))}</p><button class="ghost" style="color:var(--ink);border-color:#cfc6b3;margin-top:8px" id="show">Show words</button>`}
+  </div><div class="row"><button class="big" id="next" ${mine?"disabled":""}>Next →</button></div>`;
+  const $=id=>document.getElementById(id);
+  const adv=()=>go({name:"live",u:u.id,i:i+1,run});
+  $("next").onclick=adv;
+  if(!mine){$("again").onclick=()=>say(t,line.w);$("show").onclick=()=>{$("tr").hidden=false};say(t,line.w).then(()=>{if(view.name==="live"&&view.i===i&&$("next"))$("next").focus()});return}
+  run.mine++;
+  let counted=false;const credit=()=>{if(!counted){counted=true;run.ok++;$("next").disabled=false}};
+  $("hint").onclick=()=>{$("hid").textContent=t.split(" ")[0]+" …"};
+  $("peek").onclick=()=>{run.peeks++;$("hid").innerHTML=chunkHTML(u,line)};
+  $("self").onclick=()=>{credit();bump(u,i,1);addXP(6,"said it");adv()};
+  $("mic")&&($("mic").onclick=e=>micClick(e.currentTarget,t,h=>judge(u,i,t,h,$("res"),p=>{if(p>=.55)credit();else $("next").disabled=false})));
+}
+
+function vocabView(u,i,deck){
+  const L=LISTS[u.vocab];deck=deck||L.map((_,k)=>k).sort(()=>Math.random()-.5).slice(0,10);
+  if(i>=deck.length){addXP(15,"vocab blast done");app.innerHTML=topBar("unit:"+u.id)+`<div class="card center"><h1 style="font-size:32px">Blaster cooled down</h1><p>10 words practiced. The teacher's Experto goal is ${esc(u.experto.replace("Experto: ",""))}</p><div class="row" style="justify-content:center"><button class="big" data-go="vocab:${u.id}:0">Another 10</button><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" data-go="unit:${u.id}">Back</button></div></div>`;return}
+  const [es,en]=L[deck[i]];
+  app.innerHTML=topBar("unit:"+u.id)+`<h1 style="font-size:28px">Experto blaster</h1>${stepBar(deck.length,i)}
+  <div class="card center"><p class="en">How do you say…</p><h2 style="font-size:32px;color:var(--ink)">${esc(en)}</h2>
+  <p class="es" id="ans" style="margin:14px 0;min-height:36px"></p>
+  <div class="row" style="justify-content:center"><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" id="reveal">Reveal + hear</button>${dict?`<button class="mic" id="mic" aria-label="Say it">${IC.mic}</button>`:""}</div>
+  <div class="heard"></div><div id="res"></div></div>
+  <div class="row"><button class="big" id="next">Next →</button></div>`;
+  const $=id=>document.getElementById(id);
+  $("reveal").onclick=()=>{$("ans").innerHTML=`<span class="chunk cs">${esc(es)}</span>`;say(es)};
+  $("mic")&&($("mic").onclick=e=>micClick(e.currentTarget,es,h=>{const r=score(es,h);$("ans").innerHTML=`<span class="chunk cs">${esc(es)}</span>`;$("res").innerHTML=`<p class="en">${r.pct>=.6?"Nailed it!":"Close! Listen and try once more."}</p>`;addXP(r.pct>=.6?6:2);day().tries++;save()}));
+  $("next").onclick=()=>{addXP(2);go({name:"vocab",u:u.id,i:i+1,deck})};
+}
+
+function logView(){
+  const keys=[];for(let k=13;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);keys.push(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"))}
+  const mx=Math.max(60,...keys.map(k=>st.days[k]?.sec||0));
+  app.innerHTML=topBar("home")+`<h1 style="font-size:28px">Crew log</h1><p class="note">Practice time and progress on this device. Effort shows up here before it shows up in grades.</p>
+  <div class="card"><h3>Last 14 days (minutes)</h3><div class="log" style="margin-top:10px">${keys.map(k=>{const s=st.days[k]?.sec||0;return `<div class="d"><span>${new Date(k+"T00:00").toLocaleDateString(undefined,{weekday:"short",month:"numeric",day:"numeric"})}</span><span><i style="width:${Math.max(s?3:0,s/mx*100)}%"></i></span><span>${Math.round(s/60)} min</span></div>`}).join("")}</div></div>
+  <div class="card"><h3>Dialogues</h3>${UNITS.map(u=>`<p style="margin:10px 0 0"><b>${esc(u.title)}</b><br><span class="en">${unitPct(u)}% mastered · ${st.ready[u.id]?"Said from memory on "+st.ready[u.id]:"Not yet said from memory"} · ${dueLabel(u)[0]}</span></p><div class="bar"><i style="width:${unitPct(u)}%"></i></div>`).join("")}</div>
+  <div class="card"><h3>Tips for the parent check</h3><p>Ask the first line in Spanish (or press play on Persona 1) and let your kid answer with no screen. Praise the effort, not just accuracy. If he gets stuck, give the first word only.</p></div>`;
+}
+
+function mission(u){ // guided path: setup if never set -> listen -> build -> echo -> live
+  if(!st.picks[u.id])return go({name:"setup",u:u.id});
+  if(unitPct(u)<20)return go({name:"listen",u:u.id});
+  if(unitPct(u)<60)return go({name:"echo",u:u.id,i:weakest(u)});
+  go({name:"live",u:u.id,i:0});
+}
+function weakest(u){let b=0;for(let i=0;i<LEN(u);i++){if(mast(u,i)<mast(u,b))b=i}return b}
+
+function render(){
+  const U=id=>UNITS.find(x=>x.id===id);
+  const v=view;
+  if(v.name==="home"){home();bindName()}else if(v.name==="unit")unitView(U(v.u));else if(v.name==="setup")setupView(U(v.u));else if(v.name==="listen")listenView(U(v.u));
+  else if(v.name==="build")buildView(U(v.u),v.i);else if(v.name==="echo")echoView(U(v.u),v.i);else if(v.name==="live")liveView(U(v.u),v.i,v.run);
+  else if(v.name==="vocab")vocabView(U(v.u),v.i,v.deck);else if(v.name==="log")logView();
+}
+app.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g){const [n,u,i]=g.dataset.go.split(":");go({name:n,u,i:+i||0});return}
+  const m=e.target.closest("[data-mission]");if(m){mission(UNITS.find(x=>x.id===m.dataset.mission));return}
+  const s=e.target.closest("[data-say]");if(s){const [id,i]=s.dataset.say.split(":");const u=UNITS.find(x=>x.id===id);say(lineES(u,u.lines[+i]),u.lines[+i].w);return}
+  const sl=e.target.closest("[data-slot]");if(sl){const [id,k,es]=sl.dataset.slot.split("|");const p=st.picks[id]||(st.picks[id]={});p[k]=es;save();say(es);const y=scrollY;render();scrollTo(0,y);return}
+  const r=e.target.closest("[data-role]");if(r){const id=r.dataset.role;st.role[id]=myRole(UNITS.find(x=>x.id===id))==="B"?"A":"B";save();toast("You're now "+(st.role[id]==="B"?"Persona 2":"Persona 1"));if(view.name==="live")go({name:"live",u:id,i:0});else render();return}
+  const ex=e.target.closest("[data-exp]");if(ex){const id=ex.dataset.exp;st.xp_exp=st.xp_exp||{};st.xp_exp[id]=!st.xp_exp[id];save();render();return}
+  const sp=e.target.closest("[data-speed]");if(sp){speed=+sp.dataset.speed;render();return}
+});
+// active-time tracking (only while visible and on a practice screen)
+setInterval(()=>{if(document.visibilityState==="visible"&&!["home","log"].includes(view.name)){day().sec+=5;if(day().sec%60===0)save()}},5000);
+render();
+
+// capabilities light up when ready
+(async()=>{
+  try{const c=window.claude;if(!c||!c.use){dict=nativeDict();if(dict){bindDict();render()}return}
+    c.use("tts").then(t=>{if(t)tts=t}).catch(()=>{});
+    c.use("dictation").then(d=>{if(d){dict=d;bindDict();if(["home","echo","vocab"].includes(view.name)&&!listening)render()}}).catch(()=>{});
+    const [db,user]=await Promise.all([c.use("db"),c.use("user")]);
+    if(db&&user){const id=await user.id();if(!id)return;const ref=db.doc("data/users/"+id+"/progress");
+      const snap=await ref.get();
+      if(snap.exists&&!snap.metadata?.fromCache){const r=snap.data();try{const remote=JSON.parse(r.state);if((remote.xp||0)>(st.xp||0)){st=Object.assign(st,remote);save();if(view.name==="home"||view.name==="log")render()}}catch(e){}}
+      syncDoc=ref;save()}
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
