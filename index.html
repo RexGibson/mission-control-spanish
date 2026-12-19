@@ -97,6 +97,19 @@ button:disabled{opacity:.45;cursor:default}
 .speed button{min-height:40px;padding:6px 12px;font-size:16px}
 .speed button.sel{background:var(--acc);color:#1b0d05}
 .center{text-align:center}
+.kick{font-size:15px;font-weight:700;color:var(--ok);margin:0}
+.hello{margin:8px 0 6px}.mh{font-size:clamp(34px,6vw,52px);margin:4px 0 8px}.mh em{font-style:normal;color:var(--acc)}.sub{color:var(--soft);margin:0}
+.path{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.path button{width:100%;display:flex;gap:14px;align-items:center;text-align:left;background:transparent;color:var(--ink);padding:8px 6px;border-radius:12px}
+.path button:hover{background:#f1ead9}.path .sm{font-size:15px;color:var(--muted)}
+.path .num{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#ece6d8;font-weight:700}
+.path li.dn .num{background:var(--ok);color:#06231b}.path li.cur .num{background:var(--acc);color:#1b0d05}.path li.cur button{background:#fff1c9}
+details.more{margin:12px 0}details.more summary{cursor:pointer;padding:12px 4px;color:var(--soft);font-weight:700;min-height:44px}
+.intro{max-width:560px;margin:6vh auto 0;text-align:center}.intro h1{font-size:clamp(34px,7vw,48px);margin:18px 0 10px}.intro .lead{font-size:21px;color:var(--soft);margin:0 0 16px}
+.intro .card{text-align:left}.dots{display:flex;gap:8px;justify-content:center}.dots i{width:10px;height:10px;border-radius:50%;background:#3a3363}.dots i.on{background:var(--acc)}
+.qa{display:flex;gap:12px;align-items:flex-start;margin:10px 0}.qa .who{flex:none}.qa>div{flex:1}
+.swap{font:inherit;font-size:26px;min-height:0;padding:0 8px;border-radius:8px}
+label{color:var(--soft)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -128,7 +141,7 @@ const LISTS = {
 };
 const F=(es,en)=>({es,en}), S=(k,after)=>({slot:k,after});
 const UNITS = [
-  { id:"chores", title:"¿Qué tienes que hacer hoy?", en:"What do you have to do today?", sector:"Sector 7: Chore Station", due:"2026-12-21", prio:1, test:true,
+  { id:"chores", title:"¿Qué tienes que hacer hoy?", en:"What do you have to do today?", sector:"Sector 7: Chore Station", due:"2026-12-21", prio:1, test:true, pat:{kind:"fixed",q:["¿Qué tienes que hacer hoy?","What do you have to do today?"],a:["Hoy tengo que","Today I have to"],list:"chores"},
     task:"Memorize the dialogue using the chores list.", experto:"Experto: say 5 chores in Spanish.", vocab:"chores",
     slots:{a:["chores","lavar los platos"],b:["chores","sacar la basura"],c:["chores","pasear al perro"],d:["chores","hacer la cama"],e:["chores","poner la mesa"],f:["chores","cocinar"]},
     slotGroups:[["Persona 2 (usually you): your 3 chores",["a","b","c"]],["Persona 1: their 3 chores",["d","e","f"]]],
@@ -141,7 +154,7 @@ const UNITS = [
       {w:"A",c:[F("¡Sí!","Yes!"),F("Entonces,","So,"),F("¿nos vemos","see you"),F("en la clase de salud?","in health class?")]},
       {w:"B",c:[F("¡Sí!","Yes!"),F("¡Hasta pronto,","See you soon,"),F("mi amigo!","my friend!")]}
     ]},
-  { id:"weekend", title:"Extensión: ¿Qué vas a hacer este fin de semana?", en:"What are you going to do this weekend?", sector:"Sector 8: Weekend Orbit", due:"2027-01-05", prio:3,
+  { id:"weekend", title:"Extensión: ¿Qué vas a hacer este fin de semana?", en:"What are you going to do this weekend?", sector:"Sector 8: Weekend Orbit", due:"2027-01-05", prio:3, pat:{kind:"fixed",q:["¿Qué vas a hacer este fin de semana?","What are you going to do this weekend?"],a:["Voy a","I'm going to"],list:"verbs"},
     task:"Mandatory. Use the Más verbos list.", experto:"Experto: tell 5 different plans.", vocab:"verbs",
     slots:{a:["verbs","andar en bicicleta"],b:["verbs","hacer senderismo"],c:["verbs","hacer una receta nueva"],d:["verbs","ir al cine"],e:["verbs","jugar juegos de mesa"],p1:["places","las montañas"],w1:["people","mis amigos"],p2:["places","casa"],w2:["people","mi familia"],t:["times","por la mañana"]},
     slotGroups:[["Estudiante 2 (usually you): 3 plans",["a","b","c"]],["Your place, who with, and when",["p1","w1","t"]],["Estudiante 1: 2 plans, place, who with",["d","e","p2","w2"]]],
@@ -159,7 +172,7 @@ const UNITS = [
       {w:"A",c:[F("Interesante.","Interesting."),F("Que disfrutes","Enjoy"),F("tu fin de semana.","your weekend.")]},
       {w:"B",c:[F("Tú también.","You too.")]}
     ]},
-  { id:"tienes", title:"¿Tienes…? (make-up)", en:"Do you have…?", sector:"Sector 6: Supply Depot (redo)", due:"2026-12-14", makeup:true, prio:2,
+  { id:"tienes", title:"¿Tienes…? (make-up)", en:"Do you have…?", sector:"Sector 6: Supply Depot (redo)", due:"2026-12-14", makeup:true, prio:2, pat:{kind:"tienes",list:"supplies"},
     task:"Make-up assessment: study 4 situations (1 to 4 on the sheet).", experto:"Experto: study 6 situations.", vocab:"supplies", core:16,
     slots:{a:["supplies","un lápiz"],b:["supplies","una hoja de papel"],c:["supplies","un bolígrafo"],d:["supplies","un sacapuntas"],e:["supplies","un borrador"],f:["supplies","un marcador"]},
     slotGroups:[["Situations 1 to 4 (required). Sheet order: 1 Sí, 2 No, 3 Sí, 4 No",["a","b","c","d"]],["Experto: situations 5 (Sí) and 6 (No)",["e","f"]]],
@@ -196,7 +209,7 @@ const KEY="mc-spanish-v1";
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 let st;
 try{st=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){st=null}
-st=Object.assign({xp:0,days:{},m:{},picks:{},role:{},streak:0,lastDay:null,shields:1,ready:{}},st||{});
+st=Object.assign({done:{},intro:false,xp:0,days:{},m:{},picks:{},role:{},streak:0,lastDay:null,shields:1,ready:{}},st||{});
 let syncDoc=null, saveT=0;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
   if(syncDoc){clearTimeout(saveT);saveT=setTimeout(()=>{syncDoc.set({state:JSON.stringify(st),at:Date.now()}).catch(()=>{})},1500)}}
@@ -207,7 +220,7 @@ function touchStreak(){const k=today();if(st.lastDay===k)return;
   else st.streak=1;
   if(st.streak%7===0)st.shields=Math.min(3,st.shields+1);
   st.lastDay=k;save()}
-function addXP(n,why){st.xp+=n;day().xp+=n;touchStreak();save();if(why)toast("+"+n+" XP · "+why)}
+function addXP(n,why){st.xp+=n;day().xp+=n;touchStreak();save();if(why&&n>=15)toast("+"+n+" XP · "+why)}
 const mk=(u,i)=>u.id+":"+i;
 const mast=(u,i)=>st.m[mk(u,i)]?.lvl||0;
 function bump(u,i,d){const r=st.m[mk(u,i)]||(st.m[mk(u,i)]={lvl:0,seen:0});r.lvl=Math.max(0,Math.min(5,r.lvl+d));r.seen=Date.now();save()}
@@ -277,7 +290,7 @@ function dueLabel(u){if(u.makeup&&!st.ready[u.id])return ["Make-up: redo this we
   if(n<0)return ["Review","later"];if(n===0)return [(u.test?"TEST":"Due")+" TODAY","" ];if(n===1)return ["Due tomorrow, "+d,""];return [(u.test?"Test ":"Due ")+d+" · "+n+" days",n>7?"later":""]}
 function topBar(back){const lvl=Math.floor(st.xp/150)+1;
   return `<div class="top">${back?`<button class="back" data-go="${back}">← Back</button>`:""}<div class="grow"></div>
-  <span class="pill">Rank <b>${lvl}</b></span><span class="pill"><b>${st.xp}</b> XP</span><span class="pill">Streak <b>${st.streak}</b>${st.shields?" · "+st.shields+" shield"+(st.shields>1?"s":""):""}</span></div>`}
+  <span class="pill"><b>${st.xp}</b> XP</span><span class="pill">${st.streak} day streak</span></div>`}
 function ship(){const p=Math.min(1,st.xp/600);
   return `<svg viewBox="0 0 420 260" role="img" aria-label="Your starship, powering up as you practice">
   <rect width="420" height="260" rx="22" fill="#1f1a3d"/>
@@ -300,53 +313,108 @@ function testPlan(u){const n=daysTo(u.due);if(!u.test||n<0)return "";
   const plan=steps.slice(Math.max(0,steps.length-1-n));
   return `<div class="card" style="margin-top:12px"><h3>Plan to test day</h3>${plan.map((p,k)=>{const d=new Date();d.setDate(d.getDate()+k);return `<p style="margin:10px 0 0"><b>${k===0?"Today":d.toLocaleDateString(undefined,{weekday:"long"})}:</b> ${esc(p[0])}<br><span class="en">${esc(p[1])}</span></p>`}).join("")}</div>`}
 
+const STEPS=[["pattern","Learn the pattern","One question, one answer. Swap in words."],["setup","Pick your words","Choose what you'll say on the test."],["listen","Hear the conversation","Listen to the whole thing once."],["echo","Say each line","Out loud, one line at a time."],["live","Test run","The app asks. You answer. No text."]];
+function doneOf(u){return st.done[u.id]||(st.done[u.id]={})}
+function nextStep(u){return STEPS.find(([k])=>!doneOf(u)[k])||null}
+function finishStep(u,k){doneOf(u)[k]=today();save();go({name:"stepdone",u:u.id,k})}
+function stepGo(u,k){if(k==="pattern")return {name:"pattern",u:u.id,i:0};if(k==="echo")return {name:"echo",u:u.id,i:0};if(k==="live")return {name:"live",u:u.id,i:0};return {name:k,u:u.id}}
+function pathHTML(u){const nx=nextStep(u);
+  return `<ol class="path">${STEPS.map(([k,t,d],i)=>{const dn=doneOf(u)[k],cur=nx&&nx[0]===k;
+   return `<li class="${dn?"dn":cur?"cur":""}"><button data-step="${u.id}:${k}"><span class="num">${dn?"✓":i+1}</span><span><b>${t}</b><br><span class="sm">${d}</span></span></button></li>`}).join("")}</ol>`}
+function daysWord(n){return n===0?"today":n===1?"tomorrow":n+" days"}
 function home(){
-  const u=nextUnit();const [dl,cls]=dueLabel(u);
-  app.innerHTML=topBar()+`
-  <div class="hero"><div><h1>Comms Officer ${esc(st.name||"Cadet")}</h1>${st.name?"":`<form id="nm" class="row" style="margin:8px 0"><label for="nmi" class="note">Your call sign:</label><input id="nmi" maxlength="20" style="background:#fdf8ef;color:#1d1b26;font:inherit;font-size:16px;padding:8px 12px;border-radius:10px;border:0;min-height:44px;width:12em"><button class="ghost">Save</button></form>`}<p>Every line you say out loud powers the ship. Mistakes cost nothing. Trying earns XP.</p>
-  <button class="big" data-mission="${u.id}">Start today's mission</button></div>${ship()}</div>
-  <div class="mission"><span class="due ${cls}">${dl}</span><h2>${esc(u.sector)}</h2><p style="margin:6px 0 0">${esc(u.title)}<br><span class="note">${esc(u.task)} ${esc(u.experto)}</span></p>
-  <div class="bar"><i style="width:${unitPct(u)}%"></i></div><p class="note">${unitPct(u)}% mastered${st.ready[u.id]?" · Ready for class ✓":""}</p>${testPlan(u)}</div>
-  ${(()=>{const n2=active()[1];if(!n2)return "";const [d2,c2]=dueLabel(n2);return `<div class="mission"><span class="due ${c2}">${d2}</span><h2>Next up: ${esc(n2.sector)}</h2><p style="margin:6px 0 10px">${esc(n2.title)}<br><span class="note">${esc(n2.task)}</span></p><button class="ghost" data-mission="${n2.id}">Start this one</button></div>`})()}
-  <h2 style="font-size:22px;margin:22px 0 10px">All transmissions</h2>
-  <div class="units">${UNITS.map(x=>{const [d,c]=dueLabel(x);return `<div class="unit"><div><h3>${esc(x.title)}</h3><div class="sub">${esc(x.en)} · ${d}</div><div class="bar"><i style="width:${unitPct(x)}%"></i></div></div><button class="ghost" data-go="unit:${x.id}">Open</button></div>`}).join("")}</div>
-  <div class="row" style="margin-top:22px"><button class="ghost" data-go="log">Crew log (for parents)</button></div>
-  <p class="note" style="margin-top:18px">${dict?"Mic checking is on.":"Mic checking isn't available here, so you'll check yourself with the I-said-it button. It works best in Chrome or the Claude desktop app."}</p>`;
+  if(!st.intro)return intro(0);
+  const u=nextUnit();const n=daysTo(u.due);const nx=nextStep(u);
+  const head=u.test&&n>=0?`<p class="kick">Your mission</p><h1 class="mh">Spanish test ${n===0?"<em>today</em>":"in <em>"+daysWord(n)+"</em>"}</h1>`:
+    u.makeup?`<p class="kick">Your mission</p><h1 class="mh">Redo the <em>¿Tienes…?</em> test</h1>`:`<p class="kick">Your mission</p><h1 class="mh">${esc(u.title)}</h1>`;
+  const others=active().filter(x=>x!==u);
+  app.innerHTML=topBar()+`<div class="hello">${head}<p class="sub">The conversation: <b>${esc(u.pat&&u.pat.kind==="fixed"?u.pat.q[0]:u.title)}</b></p></div>
+  <div class="card">${nx?`<p class="kick" style="color:var(--muted)">Next step</p><h2 style="font-size:26px;margin:2px 0 6px">${nx[1]}</h2><p class="en" style="margin:0 0 14px">${nx[2]}</p><button class="big" data-step="${u.id}:${nx[0]}">Start</button>`:
+   `<h2 style="font-size:26px">All 5 steps done ✓</h2><p class="en">Keep it fresh: one test run a day. Then say it once to a parent with no screen.</p><button class="big" data-step="${u.id}:live">Do a test run</button>`}
+   <p class="kick" style="color:var(--muted);margin-top:22px">The path</p>${pathHTML(u)}</div>
+  ${others.length?`<details class="more"><summary>Other missions (${others.length})</summary>${others.map(x=>{const [d]=dueLabel(x);return `<div class="unit"><div><h3>${esc(x.title)}</h3><div class="sub">${d}</div></div><button class="ghost" data-go="unit:${x.id}">Open</button></div>`}).join("")}</details>`:""}
+  <div class="row" style="margin-top:14px"><button class="ghost" data-go="log">Parent log</button><button class="ghost" data-intro="1">How this works</button></div>`;
 }
-
-function bindName(){const f=document.getElementById("nm");if(f)f.onsubmit=e=>{e.preventDefault();const v=document.getElementById("nmi").value.trim();if(v){st.name=v;save();render()}}}
 function unitView(u){
-  app.innerHTML=topBar("home")+`<span class="due ${dueLabel(u)[1]}">${dueLabel(u)[0]}</span><h1 style="font-size:30px">${esc(u.title)}</h1><p class="note">${esc(u.en)} · ${esc(u.task)}</p>
-  <div class="modes">
-   <button class="mode" data-go="setup:${u.id}"><b>0. Make it yours</b><span>Pick your words from the teacher's list.</span></button>
-   <button class="mode" data-go="listen:${u.id}"><b>1. Listen</b><span>Hear the whole dialogue.</span></button>
-   <button class="mode" data-go="build:${u.id}:0"><b>2. Decode</b><span>Tap the pieces in order.</span></button>
-   <button class="mode" data-go="echo:${u.id}:0"><b>3. Echo</b><span>Say each line out loud.</span></button>
-   <button class="mode" data-go="live:${u.id}:0"><b>4. Live link</b><span>The app talks, you answer. No text.</span></button>
-   <button class="mode" data-go="vocab:${u.id}:0"><b>Experto blaster</b><span>Rapid vocab: hear it, say it.</span></button>
-  </div>
-  ${u.core?`<div class="row" style="margin:4px 0 10px"><button class="ghost" data-exp="${u.id}">Experto situations 5 and 6: ${(st.xp_exp||{})[u.id]?"ON":"OFF"} (tap to switch)</button></div>`:""}<div class="card"><div class="row" style="justify-content:space-between"><h3>Your script</h3><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" data-role="${u.id}">I'm playing: ${myRole(u)==="B"?"Persona 2":"Persona 1"} (switch)</button></div>
-  ${u.lines.map((l,i)=>`${u.core&&i===u.core?'<p class="en" style="margin:16px 0 4px"><b>Experto: situations 5 and 6</b></p>':""}${u.lines[i-1]&&u.makeup&&l.c[0].es==="¿Tienes"&&!(u.core&&i===u.core)?'<hr style="border:0;border-top:1px solid #e3dccd;margin:6px 0">':""}<div class="line"><div class="who who${l.w}">${l.w==="A"?"P1":"P2"}</div><div style="flex:1"><div class="es">${chunkHTML(u,l)}</div><div class="en">${esc(lineEN(u,l))}</div><div class="stars" aria-label="mastery ${mast(u,i)} of 5">${"★".repeat(mast(u,i))}${"☆".repeat(5-mast(u,i))}</div></div><button class="spk" aria-label="Play line" data-say="${u.id}:${i}">${IC.spk}</button></div>`).join("")}
-  </div>`;
+  app.innerHTML=topBar("home")+`<p class="kick">${dueLabel(u)[0]}</p><h1 style="font-size:30px">${esc(u.title)}</h1><p class="note">${esc(u.task)}</p>
+  <div class="card">${pathHTML(u)}</div>
+  <details class="more"><summary>Extra practice</summary><div class="modes">
+   <button class="mode" data-go="build:${u.id}:0"><b>Build it</b><span>Tap the pieces of each line in order.</span></button>
+   <button class="mode" data-go="vocab:${u.id}:0"><b>Word blaster</b><span>10 quick words for the Experto goal.</span></button></div>
+   ${u.core?`<button class="ghost" data-exp="${u.id}">Experto situations 5 and 6: ${(st.xp_exp||{})[u.id]?"ON":"OFF"}</button>`:""}</details>
+  <details class="more"><summary>See the whole script</summary><div class="card"><div class="row" style="justify-content:flex-end"><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" data-role="${u.id}">I'm ${myRole(u)==="B"?"Persona 2":"Persona 1"} (switch)</button></div>
+  ${u.lines.map((l,i)=>`<div class="line"><div class="who who${l.w}">${l.w==="A"?"P1":"P2"}</div><div style="flex:1"><div class="es">${chunkHTML(u,l)}</div><div class="en">${esc(lineEN(u,l))}</div></div><button class="spk" aria-label="Play line" data-say="${u.id}:${i}">${IC.spk}</button></div>`).join("")}</div></details>`;
 }
-
+const INTRO=[
+ {h:"¡Hola!",p:"This app has one job: get you ready for your Spanish test.",b:"Next"},
+ {h:"The test is a short talk.",p:"Your partner asks a question. You answer it. That's it.",demo:1,b:"Next"},
+ {h:"Learn one pattern.",p:"The answer always starts the same. You just swap in different words.",demo:2,b:"Next"},
+ {h:"A few minutes a day.",p:"Follow the steps on the home screen, one at a time. Mistakes are free. Every try counts.",name:1,b:"Let's go"}];
+let demoI=0;
+function intro(i){view={name:"intro",i};const s=INTRO[i];const ex=["lavar los platos","pasear al perro","sacar la basura"],exEN=["wash the dishes","walk the dog","take out the trash"];
+  app.innerHTML=`<div class="intro"><div class="dots">${INTRO.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>
+  <h1>${s.h}</h1><p class="lead">${s.p}</p>
+  ${s.demo===1?`<div class="card"><div class="qa"><span class="who whoA">P1</span><div><div class="es">¿Qué tienes que hacer hoy?</div><div class="en">What do you have to do today?</div></div></div><div class="qa"><span class="who whoB">YOU</span><div><div class="es">Hoy tengo que lavar los platos.</div><div class="en">Today I have to wash the dishes.</div></div></div><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" id="hearDemo">Hear it</button></div>`:""}
+  ${s.demo===2?`<div class="card center"><div class="es" style="font-size:26px">Hoy tengo que <button class="chunk cs swap" id="swap">${ex[demoI%3]}</button></div><p class="en" id="swapEn">Today I have to ${exEN[demoI%3]}.</p><p class="en">Tap the orange word to swap it.</p></div>`:""}
+  ${s.name?`<form id="nm2" class="row" style="justify-content:center;margin:10px 0 0"><label for="nmi2">What should we call you?</label><input id="nmi2" maxlength="20" value="${esc(st.name||"")}" style="background:#fdf8ef;color:#1d1b26;font:inherit;font-size:18px;padding:8px 12px;border-radius:10px;border:0;min-height:48px;width:11em"></form>`:""}
+  <div class="row" style="justify-content:center;margin-top:24px">${i?`<button class="ghost" id="ib">Back</button>`:""}<button class="big" id="in">${s.b}</button></div></div>`;
+  const $=id=>document.getElementById(id);
+  $("hearDemo")&&($("hearDemo").onclick=async()=>{await say("¿Qué tienes que hacer hoy?","A");await say("Hoy tengo que lavar los platos.","B")});
+  $("swap")&&($("swap").onclick=()=>{demoI++;$("swap").textContent=ex[demoI%3];$("swapEn").textContent="Today I have to "+exEN[demoI%3]+".";say("Hoy tengo que "+ex[demoI%3],"B")});
+  $("ib")&&($("ib").onclick=()=>intro(i-1));
+  const nextF=()=>{if(s.name){const v=$("nmi2").value.trim();if(v)st.name=v;st.intro=true;save();go({name:"home"})}else intro(i+1)};
+  $("in").onclick=nextF;$("nm2")&&($("nm2").onsubmit=e=>{e.preventDefault();nextF()});
+}
+function patItems(u){const L=LISTS[u.pat.list];const picks=Object.keys(u.slots).map(k=>pick(u,k)).filter((v,i,a)=>a.indexOf(v)===i);
+  const pool=picks.concat(L.map(x=>x[0]).filter(x=>!picks.includes(x)).sort(()=>Math.random()-.5)).slice(0,6);
+  return pool.map((es,i)=>{const en=enOf(u.pat.list,es);
+    if(u.pat.kind==="tienes"){const yes=i%2===0;return {qES:"¿Tienes "+es+"?",qEN:"Do you have "+en+"?",frame:yes?"Sí, tengo":"No, no tengo",frameEN:yes?"Yes, I have":"No, I don't have",slot:es,slotEN:en}}
+    return {qES:u.pat.q[0],qEN:u.pat.q[1],frame:u.pat.a[0],frameEN:u.pat.a[1],slot:es,slotEN:en}})}
+function patternView(u,i,items){
+  items=items||patItems(u);
+  if(i>=items.length){addXP(15,"pattern learned");return finishStep(u,"pattern")}
+  const it=items[i];const phase=i<2?0:i<4?1:2;const ans=it.frame+" "+it.slot+".";
+  const shown=phase===0?`<span class="chunk cf">${esc(it.frame)}</span> <span class="chunk cs">${esc(it.slot)}</span>.`:phase===1?`<span class="chunk cf">${esc(it.frame)}</span> <span class="chunk cs">${esc(it.slotEN)}</span> <span class="en">(say it in Spanish)</span>`:`<span class="en">From memory. Your word: </span><span class="chunk cs">${esc(it.slotEN)}</span>`;
+  app.innerHTML=topBar("home")+`<p class="kick">Step 1 · Learn the pattern</p>${stepBar(items.length,i)}
+  <p class="note" style="margin:6px 0 0">${phase===0?"Read it and say it.":phase===1?"Now put the Spanish word in.":"Now the whole answer from memory."}</p>
+  <div class="card"><div class="qa"><span class="who whoA">P1</span><div><div class="es">${esc(it.qES)}</div><div class="en">${esc(it.qEN)}</div></div><button class="spk" id="hq" aria-label="Hear the question">${IC.spk}</button></div>
+  <div class="qa"><span class="who whoB">YOU</span><div class="es" id="ans">${shown}</div></div>
+  <div class="center" style="margin-top:10px">${dict?`<button class="mic" id="mic" aria-label="Tap, say your answer, tap again">${IC.mic}</button>`:""}
+  <div class="row" style="justify-content:center;margin-top:10px"><button class="ok" id="self">I said it ✓</button><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" id="ha">Hear the answer</button></div></div>
+  <div class="heard"></div><div id="res"></div></div>
+  <div class="row"><button class="big" id="next">Next →</button></div>`;
+  const $=id=>document.getElementById(id);
+  $("hq").onclick=()=>say(it.qES,"A");
+  $("ha").onclick=()=>{$("ans").innerHTML=`<span class="chunk cf">${esc(it.frame)}</span> <span class="chunk cs">${esc(it.slot)}</span>.`;say(ans,"B")};
+  $("self").onclick=()=>{addXP(4);$("self").disabled=true;$("self").textContent="Nice ✓"};
+  $("mic")&&($("mic").onclick=e=>micClick(e.currentTarget,ans,h=>{const r=score(ans,h);$("ans").innerHTML=r.words.map((w,k)=>`<span class="word ${r.hits[k]?"hit":"miss"}">${esc(w)}</span>`).join(" ");$("res").innerHTML=`<p class="en">${r.pct>=.75?"Perfect pattern!":r.pct>=.5?"Close! Tap Hear the answer and try once more.":"Tap Hear the answer, then try again."}</p>`;addXP(r.pct>=.75?8:3)}));
+  $("next").onclick=()=>go({name:"pattern",u:u.id,i:i+1,items});
+  say(it.qES,"A");
+}
+function stepDoneView(u,k){const idx=STEPS.findIndex(x=>x[0]===k);const nx=nextStep(u);
+  app.innerHTML=topBar("home")+`<div class="card center" style="margin-top:30px"><p class="kick" style="color:var(--muted)">Step ${idx+1} of 5</p><h1 style="font-size:34px">${STEPS[idx][1]}: done!</h1>
+  <p class="en">${nx?"Next up: "+nx[1]+". Keep going, or take a break and come back later.":"That's the whole path. Do one test run a day until the test."}</p>
+  <div class="row" style="justify-content:center">${nx?`<button class="big" data-step="${u.id}:${nx[0]}">Next: ${nx[1]}</button>`:""}<button class="ghost" style="color:var(--ink);border-color:#cfc6b3" data-go="home">Home</button></div></div>`;
+}
 function setupView(u){
   const p=st.picks[u.id]||(st.picks[u.id]={});
-  app.innerHTML=topBar("unit:"+u.id)+`<h1 style="font-size:28px">Make it yours</h1><p class="note">Pick the words you'll actually say in class. Tap a word to hear it.</p>
+  app.innerHTML=topBar("unit:"+u.id)+`<p class="kick">Step 2 · Pick your words</p><h1 style="font-size:28px">What will you say?</h1><p class="note">Tap the words you want to use on the test. Tap any word to hear it.</p>
   <div class="card">${u.slotGroups.map(([label,keys])=>`<div class="slotbox"><h3>${esc(label)}</h3>${keys.map(k=>`<p class="en" style="margin:8px 0 0">Slot: <b>${esc(pick(u,k))}</b> (${esc(enOf(u.slots[k][0],pick(u,k)))})</p>
    <div class="pick">${LISTS[u.slots[k][0]].map(([es,en])=>`<button class="${pick(u,k)===es?"sel":""}" data-slot="${u.id}|${k}|${esc(es)}" title="${esc(en)}">${esc(es)}</button>`).join("")}</div>`).join("")}</div>`).join("")}
-  </div><div class="row"><button class="big" data-go="listen:${u.id}">Done, let's listen</button></div>`;
+  </div><div class="row"><button class="big" id="sdone">Done</button></div>`;
+  document.getElementById("sdone").onclick=()=>finishStep(u,"setup");
 }
 
 function listenView(u){
-  app.innerHTML=topBar("unit:"+u.id)+`<h1 style="font-size:28px">1. Listen</h1><p class="note">Just listen. Follow the highlight.</p>
+  app.innerHTML=topBar("unit:"+u.id)+`<p class="kick">Step 3 · Hear the conversation</p><h1 style="font-size:28px">Just listen</h1><p class="note">Press play. Follow the yellow line.</p>
   <div class="row"><button class="big" id="play">▶ Play dialogue</button><div class="speed">${[["0.65","Slow"],["0.8","Medium"],["1","Normal"]].map(([v,l])=>`<button class="${speed==v?"sel":""}" data-speed="${v}">${l}</button>`).join("")}</div></div>
   <div class="card">${u.lines.slice(0,LEN(u)).map((l,i)=>`<div class="line" id="L${i}"><div class="who who${l.w}">${l.w==="A"?"P1":"P2"}</div><div><div class="es">${chunkHTML(u,l)}</div><div class="en">${esc(lineEN(u,l))}</div></div></div>`).join("")}</div>
-  <div class="row"><button class="big" data-go="build:${u.id}:0">Next: Decode →</button></div>`;
+  <div class="row"><button class="big" id="ldone">I listened →</button></div>`;
   let playing=false;
   document.getElementById("play").onclick=async()=>{if(playing){stopAudio();playing=false;return}playing=true;const tok=view;
     for(let i=0;i<LEN(u)&&playing&&view===tok;i++){document.querySelectorAll(".line").forEach(e=>e.classList.remove("now"));const el=document.getElementById("L"+i);el.classList.add("now");el.scrollIntoView({block:"nearest"});await say(lineES(u,u.lines[i]),u.lines[i].w)}
     if(view===tok&&playing){addXP(5,"listened");}playing=false};
+  document.getElementById("ldone").onclick=()=>finishStep(u,"listen");
 }
 
 function stepBar(n,i){return `<div class="steps">${Array.from({length:n},(_,k)=>`<i class="${k<i?"done":k===i?"cur":""}"></i>`).join("")}</div>`}
@@ -355,14 +423,14 @@ function buildView(u,i){
   const line=u.lines[i];const cs=chunks(u,line);const order=cs.map((_,k)=>k);const shuf=order.slice().sort(()=>Math.random()-.5);
   if(cs.length>1&&shuf.every((v,k)=>v===k))shuf.reverse();
   let next=0,miss=0;
-  app.innerHTML=topBar("unit:"+u.id)+`<h1 style="font-size:28px">2. Decode</h1>${stepBar(LEN(u),i)}
+  app.innerHTML=topBar("unit:"+u.id)+`<p class="kick">Extra practice · Build it</p>${stepBar(LEN(u),i)}
   <div class="card"><div class="row"><div class="who who${line.w}">${line.w==="A"?"P1":"P2"}</div><div class="cue">${esc(lineEN(u,line))}</div><button class="spk" aria-label="Hear it" id="hear">${IC.spk}</button></div>
   <div class="answer" id="ans" aria-live="polite"></div><div class="tiles" id="tiles">${shuf.map(k=>`<button class="tile ${cs[k].slot?"cs":"cf"}" data-k="${k}">${esc(cs[k].es)}</button>`).join("")}</div>
   <p class="note" style="color:var(--muted)">Tap the pieces in order. Every tap speaks. Wrong taps are free.</p></div>
   <div class="row"><button class="ghost" id="skip">${i+1<LEN(u)?"Skip line":"Finish"}</button></div>`;
   document.getElementById("hear").onclick=()=>say(lineES(u,line),line.w);
-  const done=()=>{bump(u,i,1);addXP(miss?5:8,"decoded");say(lineES(u,line),line.w).then(()=>{if(view.name==="build"&&view.i===i)nxt()})};
-  const nxt=()=>go(i+1<LEN(u)?{name:"build",u:u.id,i:i+1}:{name:"echo",u:u.id,i:0});
+  const done=()=>{bump(u,i,1);addXP(miss?5:8,"decoded");say(lineES(u,line),line.w);const sk=document.getElementById("skip");sk.className="big";sk.textContent=i+1<LEN(u)?"Next line →":"Finish";};
+  const nxt=()=>go(i+1<LEN(u)?{name:"build",u:u.id,i:i+1}:{name:"unit",u:u.id});
   document.getElementById("skip").onclick=nxt;
   document.getElementById("tiles").onclick=e=>{const b=e.target.closest(".tile");if(!b)return;const k=+b.dataset.k;
     if(k===next){b.classList.remove("hint");document.getElementById("ans").appendChild(b);b.disabled=true;say(cs[k].es,line.w);next++;miss=0;if(next===cs.length)done()}
@@ -383,21 +451,20 @@ function judge(u,i,target,heard,box,onDone){
 
 function echoView(u,i){
   const line=u.lines[i];const t=lineES(u,line);const lvl=mast(u,i);const mk2=masked(t,lvl);
-  app.innerHTML=topBar("unit:"+u.id)+`<h1 style="font-size:28px">3. Echo</h1>${stepBar(LEN(u),i)}
+  app.innerHTML=topBar("unit:"+u.id)+`<p class="kick">Step 4 · Say each line</p>${stepBar(LEN(u),i)}
   <div class="card"><div class="row"><div class="who who${line.w}">${line.w==="A"?"P1":"P2"}</div><div class="cue">${esc(lineEN(u,line))}</div></div>
   <div class="es" style="margin:12px 0">${mk2===null?chunkHTML(u,line):mk2===""?'<span class="en">Text hidden. You know this one!</span> <button class="ghost" id="peek" style="color:var(--ink);border-color:#cfc6b3;min-height:40px;padding:4px 12px">Peek</button>':esc(mk2)}</div>
-  <div class="row"><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" id="slow">🐢 Slow</button><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" id="norm">Normal</button></div>
+  <div class="row"><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" id="slow">Hear it slow</button><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" id="norm">Normal</button></div>
   <div class="center" style="margin-top:16px">${dict?`<button class="mic" id="mic" aria-label="Tap, say it, tap again">${IC.mic}</button><p class="en">Tap, say it, tap again.</p>`:""}
   <button class="ok" id="self">I said it out loud ✓</button></div><div class="heard"></div><div id="res"></div></div>
-  <div class="row"><button class="big" id="next">${i+1<LEN(u)?"Next line →":"Go to Live link →"}</button></div>`;
+  <div class="row"><button class="big" id="next">${i+1<LEN(u)?"Next line →":"Finish step →"}</button></div>`;
   const $=id=>document.getElementById(id);
   $("slow").onclick=async()=>{const s=speed;speed=.6;await say(t,line.w);speed=s};
   $("norm").onclick=()=>{const s=speed;speed=1;say(t,line.w).then(()=>speed=s)};
   $("peek")&&($("peek").onclick=()=>{$("peek").parentElement.innerHTML=chunkHTML(u,line)});
   $("mic")&&($("mic").onclick=e=>micClick(e.currentTarget,t,h=>judge(u,i,t,h,$("res"))));
   $("self").onclick=()=>{bump(u,i,1);addXP(6,"said it");$("self").disabled=true;$("self").textContent="Logged ✓"};
-  $("next").onclick=()=>go(i+1<LEN(u)?{name:"echo",u:u.id,i:i+1}:{name:"live",u:u.id,i:0});
-  if(lvl<4)say(t,line.w);
+  $("next").onclick=()=>i+1<LEN(u)?go({name:"echo",u:u.id,i:i+1}):finishStep(u,"echo");
 }
 
 function liveView(u,i,run){
@@ -405,7 +472,7 @@ function liveView(u,i,run){
   const me=myRole(u);
   if(i>=LEN(u)){
     const clean=run.peeks===0&&run.ok>=run.mine;
-    if(clean){st.ready[u.id]=today();addXP(40,"full dialogue!")}else addXP(20,"dialogue complete");
+    doneOf(u).live=today();if(clean){st.ready[u.id]=today();addXP(40,"full dialogue!")}else addXP(20,"dialogue complete");
     app.innerHTML=topBar("unit:"+u.id)+`<div class="card center"><h1 style="font-size:34px">${clean?"Ready for class!":"Transmission complete!"}</h1>
     <p>You said ${run.ok} of ${run.mine} of your lines${run.peeks?`, with ${run.peeks} peek${run.peeks>1?"s":""}`:" with no peeks"}.</p>
     <p class="en">${clean?"Now say it once to a parent, no screen. That's the real test.":"Every run makes it stick. Try once more, or swap roles to learn the other part."}</p>
@@ -413,7 +480,7 @@ function liveView(u,i,run){
     return;
   }
   const line=u.lines[i];const t=lineES(u,line);const mine=line.w===me;
-  app.innerHTML=topBar("unit:"+u.id)+`<h1 style="font-size:28px">4. Live link</h1>${stepBar(LEN(u),i)}
+  app.innerHTML=topBar("unit:"+u.id)+`<p class="kick">Step 5 · Test run</p>${stepBar(LEN(u),i)}
   <div class="card">${mine?`<div class="row"><div class="who who${line.w}">YOU</div><div class="cue">Your line: <b>${esc(lineEN(u,line))}</b></div></div>
    <div class="es" id="hid" style="margin:10px 0"><span class="en">(hidden)</span></div>
    <div class="center">${dict?`<button class="mic" id="mic" aria-label="Tap, say your line, tap again">${IC.mic}</button>`:""}<div class="row" style="justify-content:center;margin-top:10px"><button class="ok" id="self">I said it ✓</button><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" id="hint">Hint (first word)</button><button class="ghost" style="color:var(--ink);border-color:#cfc6b3" id="peek">Peek</button></div></div>
@@ -457,7 +524,9 @@ function logView(){
   <div class="card"><h3>Tips for the parent check</h3><p>Ask the first line in Spanish (or press play on Persona 1) and let your kid answer with no screen. Praise the effort, not just accuracy. If he gets stuck, give the first word only.</p></div>`;
 }
 
-function mission(u){ // guided path: setup if never set -> listen -> build -> echo -> live
+function mission(u){const nx=nextStep(u);if(nx)return go(stepGo(u,nx[0]));return go(stepGo(u,"live"));
+}
+function oldMission(u){ // guided path: setup if never set -> listen -> build -> echo -> live
   if(!st.picks[u.id])return go({name:"setup",u:u.id});
   if(unitPct(u)<20)return go({name:"listen",u:u.id});
   if(unitPct(u)<60)return go({name:"echo",u:u.id,i:weakest(u)});
@@ -468,12 +537,14 @@ function weakest(u){let b=0;for(let i=0;i<LEN(u);i++){if(mast(u,i)<mast(u,b))b=i
 function render(){
   const U=id=>UNITS.find(x=>x.id===id);
   const v=view;
-  if(v.name==="home"){home();bindName()}else if(v.name==="unit")unitView(U(v.u));else if(v.name==="setup")setupView(U(v.u));else if(v.name==="listen")listenView(U(v.u));
+  if(v.name==="home"){home()}else if(v.name==="intro")intro(v.i||0);else if(v.name==="pattern")patternView(U(v.u),v.i,v.items);else if(v.name==="stepdone")stepDoneView(U(v.u),v.k);else if(v.name==="unit")unitView(U(v.u));else if(v.name==="setup")setupView(U(v.u));else if(v.name==="listen")listenView(U(v.u));
   else if(v.name==="build")buildView(U(v.u),v.i);else if(v.name==="echo")echoView(U(v.u),v.i);else if(v.name==="live")liveView(U(v.u),v.i,v.run);
   else if(v.name==="vocab")vocabView(U(v.u),v.i,v.deck);else if(v.name==="log")logView();
 }
 app.addEventListener("click",e=>{
   const g=e.target.closest("[data-go]");if(g){const [n,u,i]=g.dataset.go.split(":");go({name:n,u,i:+i||0});return}
+  const stp=e.target.closest("[data-step]");if(stp){const [id,k]=stp.dataset.step.split(":");go(stepGo(UNITS.find(x=>x.id===id),k));return}
+  const it=e.target.closest("[data-intro]");if(it){intro(0);return}
   const m=e.target.closest("[data-mission]");if(m){mission(UNITS.find(x=>x.id===m.dataset.mission));return}
   const s=e.target.closest("[data-say]");if(s){const [id,i]=s.dataset.say.split(":");const u=UNITS.find(x=>x.id===id);say(lineES(u,u.lines[+i]),u.lines[+i].w);return}
   const sl=e.target.closest("[data-slot]");if(sl){const [id,k,es]=sl.dataset.slot.split("|");const p=st.picks[id]||(st.picks[id]={});p[k]=es;save();say(es);const y=scrollY;render();scrollTo(0,y);return}
@@ -487,9 +558,9 @@ render();
 
 // capabilities light up when ready
 (async()=>{
-  try{const c=window.claude;if(!c||!c.use){dict=nativeDict();if(dict){bindDict();render()}return}
+  try{const c=window.claude;if(!c||!c.use){dict=nativeDict();if(dict){bindDict();if(view.name!=="intro")render()}return}
     c.use("tts").then(t=>{if(t)tts=t}).catch(()=>{});
-    c.use("dictation").then(d=>{if(d){dict=d;bindDict();if(["home","echo","vocab"].includes(view.name)&&!listening)render()}}).catch(()=>{});
+    c.use("dictation").then(d=>{if(d){dict=d;bindDict();if(["home","echo","vocab","pattern"].includes(view.name)&&!listening)render()}}).catch(()=>{});
     const [db,user]=await Promise.all([c.use("db"),c.use("user")]);
     if(db&&user){const id=await user.id();if(!id)return;const ref=db.doc("data/users/"+id+"/progress");
       const snap=await ref.get();
